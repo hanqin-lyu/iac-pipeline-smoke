@@ -19,7 +19,7 @@ resource "azurerm_user_assigned_identity" "smoke" {
 # Test 2 changes this to "Owner", which the condition must reject.
 resource "azurerm_role_assignment" "smoke_reader" {
   scope                = data.azurerm_resource_group.smoke.id
-  role_definition_name = "Reader"
+  role_definition_name = "Owner"
   principal_id         = azurerm_user_assigned_identity.smoke.principal_id
   principal_type       = "ServicePrincipal"
 }
